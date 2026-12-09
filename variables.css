@@ -1,0 +1,20 @@
+/* Variables: modo claro por defecto */
+:root {
+  --fondo: #ffffff;
+  --celda: #f5f5f7;
+  --texto: #1d1d1f;
+  --acento: #0071e3;
+  --radio: 24px;
+  --espacio: 16px;
+  --fuente: "Inter", sans-serif;
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #000000;
+    --celda: #1d1d1f;
+    --texto: #f5f5f7;
+    --acento: #2997ff;
+  }
+}

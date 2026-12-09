@@ -1,0 +1,62 @@
+@import "variables.css";
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: var(--espacio);
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+h1 { text-align: center; margin: 24px 0; }
+
+/* ===== Grid de primer nivel: 3 columnas ===== */
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;          /* por debajo de 700px: una debajo de otra */
+  gap: var(--espacio);
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(3, 1fr);   /* por encima de 700px: 3 columnas */
+  }
+
+  /* ===== Grid de segundo nivel (dentro de cada columna) ===== */
+  .area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+    gap: var(--espacio);
+  }
+
+  /* ===== Celdas ===== */
+  .celda {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    overflow: hidden;
+    background: var(--celda);
+    border-radius: var(--radio);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+    }
+
+    strong { font-size: 3rem; line-height: 1; }
+    small { font-size: 1rem; }
+    img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radio); }
+    &.imagen { padding: 0; }
+  }
+
+  /* Tamaños distintos */
+  .ancha { grid-column: span 2; }                       /* ocupa toda la fila */
+  .alta  { grid-column: span 2; grid-row: span 2; }     /* ocupa varias filas */
+}
